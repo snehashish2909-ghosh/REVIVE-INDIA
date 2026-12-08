@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>REVIVE INDIA — Dill Se Desh Tak | SortSmart, Upcycle Studio & Eco Swap B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-green">
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="brand-logo" data-nav="home" aria-label="REVIVE INDIA Home">
+        <span class="brand-mark" aria-hidden="true">♻️</span>
+        <span class="brand-text">
+          <span class="brand-name">REVIVE INDIA</span>
+          <span class="brand-tagline">DILL SE DESH TAK</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="home">Homepage</button>
+        <button class="nav-link" data-nav="about">About Us</button>
+        <button class="nav-link" data-nav="scanner">Waste Classification</button>
+        <button class="nav-link nav-upcycle" data-nav="upcycle">Upcycle Studio</button>
+        <button class="nav-link nav-ecoswap" data-nav="ecoswap">Eco Swap B2B</button>
+        <button class="nav-link" data-nav="dropoff">Drop-Off &amp; Cleanup</button>
+        <button class="nav-link" data-nav="blog">Blog &amp; Tips</button>
+        <button class="nav-link" data-nav="contact">Contact Us</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-municipality" id="openCallMunicipalityBtn" title="Call Nearby Municipality Helpline">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>📞 Call Municipality</span>
+        </button>
+        <button class="btn-wallet" id="openWalletBtn" title="My Vouchers & Waste Dex Account">
+          <span id="walletBtnIcon">🔐</span>
+          <span id="walletBtnLabel">Login / Vouchers</span>
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div class="mobile-nav-drawer hidden" id="mobileNavDrawer">
+      <button class="nav-link" data-nav="home">🏠 Homepage</button>
+      <button class="nav-link" data-nav="about">🌱 About Us</button>
+      <button class="nav-link" data-nav="scanner">📷 Waste Classification (SortSmart)</button>
+      <button class="nav-link nav-upcycle" data-nav="upcycle">🛠️ Upcycle Studio</button>
+      <button class="nav-link nav-ecoswap" data-nav="ecoswap">🏭 Eco Swap / SortSmart B2B</button>
+      <button class="nav-link" data-nav="dropoff">📍 Drop-Off &amp; Cleanup Check-Ins</button>
+      <button class="nav-link" data-nav="blog">📰 Blog, Tips &amp; Mythbusters</button>
+      <button class="nav-link" data-nav="contact">📋 Contact &amp; Municipal Complaint</button>
+    </div>
+  </header>
+
+  <!-- Main Content Views -->
+  <main class="app-main" id="appMain">
+    <!-- ==================== 1. HOMEPAGE ==================== -->
+    <section class="page-view active" id="view-home" aria-labelledby="homeHeading"></section>
+
+    <!-- ==================== 2. ABOUT US ==================== -->
+    <section class="page-view" id="view-about" aria-labelledby="aboutHeading"></section>
+
+    <!-- ==================== 3. WASTE CLASSIFICATION (SORTSMART) ==================== -->
+    <section class="page-view" id="view-scanner" aria-labelledby="scannerHeading">
+      <div class="container">
+        <!-- SortSmart Sub-Header -->
+        <div class="sortsmart-header-bar">
+          <div>
+            <div class="eyebrow-badge">REVIVE INDIA • DILL SE DESH TAK</div>
+            <h1 id="scannerHeading" class="section-title">SortSmart AI Waste Classifier</h1>
+            <p class="section-subtitle">Scan. Prep. Bin right. Unlock your 50-Item Waste Dex &amp; Eco-Vouchers.</p>
+          </div>
+
+          <div class="location-engine-box">
+            <label for="locationRuleSelect" class="input-label-sm">📍 Local Bin Rules Engine</label>
+            <div class="location-select-row">
+              <select id="locationRuleSelect" class="select-control">
+                <option value="general">General (Google Maps) / Standard Municipal Rules</option>
+                <option value="apartment">Apartment / Campus</option>
+                <option value="office">Office / Cafe</option>
+                <option value="strict">Strict Municipal</option>
+                <option value="zerowaste">Zero-Waste Campus</option>
+                <option value="wetdry">Wet/Dry Segregation</option>
+                <option value="custom">Custom City / Custom Rules</option>
+              </select>
+              <button class="btn-outline-sm" id="openAiSettingsBtn" title="Configure Gemini Vision API Key">⚙️ AI Key</button>
+            </div>
+            <div id="customRuleInputWrap" class="custom-rule-wrap hidden">
+              <textarea id="customRuleText" rows="2" class="textarea-control" placeholder="Type/paste local rules (e.g., No glass in curbside blue bin; plastic bags go to store drop-off)"></textarea>
+              <button class="btn-primary-xs" id="applyCustomRuleBtn">Apply Rules</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanner Sub-Tabs -->
+        <div class="subtab-bar" role="tablist">
+          <button class="subtab-btn active" data-scanner-tab="live" role="tab" aria-selected="true">📷 Scanner</button>
+          <button class="subtab-btn" data-scanner-tab="tricky" role="tab" aria-selected="false">🎯 Tricky Items Challenge</button>
+          <button class="subtab-btn" data-scanner-tab="wastedex" role="tab" aria-selected="false">
+            🗂️ Waste Dex (<span id="dexCountPill">0</span>/50)
+          </button>
+        </div>
+
+        <!-- TAB A: LIVE SCANNER -->
+        <div class="scanner-tab-panel active" id="scannerTab-live">
+          <div class="scanner-grid">
+            <!-- Left: Main Scan Card -->
+            <div class="card scan-card">
+              <div class="card-top-row">
+                <div>
+                  <h2 class="card-title">Snap, Upload, or Search Waste</h2>
+                  <p class="card-desc">AI analyzes item material, condition &amp; local rules in seconds.</p>
+                </div>
+                <button class="pill-btn-rules" id="openActiveRulesBtn">
+                  📋 Active Rules
+                </button>
+              </div>
+
+              <!-- Snap-and-Sort Brand/Object Search -->
+              <div class="lookup-bar">
+                <input type="text" id="snapSearchInput" class="input-control" placeholder="Search everyday brand or item (e.g., Tetra Pak, Bisleri, Maggi packet, LED bulb)..." />
+                <button class="btn-primary-sm" id="snapSearchBtn">Lookup</button>
+              </div>
+
+              <!-- Camera / Upload Buttons -->
+              <div class="input-action-grid">
+                <button class="action-tile action-camera" id="startCameraBtn">
+                  <span class="tile-icon">📸</span>
+                  <span class="tile-title">Use Camera</span>
+                  <span class="tile-sub">Live webcam / mobile capture</span>
+                </button>
+                <label class="action-tile action-upload" for="photoUploadInput" id="uploadDropZone" tabindex="0">
+                  <span class="tile-icon">📤</span>
+                  <span class="tile-title">Upload Photo</span>
+                  <span class="tile-sub">Drag &amp; drop or choose image</span>
+                  <input type="file" id="photoUploadInput" accept="image/*" class="sr-only" />
+                </label>
+              </div>
+
+              <!-- Camera Error / Permission Banner -->
+              <div class="alert-banner alert-error hidden" id="cameraErrorBanner" role="alert"></div>
+
+              <!-- Live Camera Viewfinder -->
+              <div class="camera-box hidden" id="cameraBox">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <canvas id="cameraCanvas" class="hidden"></canvas>
+                <div class="camera-controls">
+                  <button class="btn-primary" id="captureFrameBtn">⚡ Capture &amp; Classify</button>
+                  <button class="btn-outline" id="stopCameraBtn">✕ Close Camera</button>
+                </div>
+              </div>
+
+              <!-- Image Preview & Anti-Fraud Option -->
+              <div class="preview-box hidden" id="scanPreviewBox">
+                <img id="scanPreviewImg" alt="Uploaded waste item preview" />
+                <div class="preview-meta">
+                  <span id="scanPreviewLabel">Analyzing image...</span>
+                  <label class="checkbox-inline" title="Simulate screen-photo fraud rejection for testing">
+                    <input type="checkbox" id="simulateScreenPhotoCheck" />
+                    <span>Test Anti-Fraud (Photo of screen)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Loading Animation -->
+              <div class="scan-loader hidden" id="scanLoader">
+                <div class="scanner-beam"></div>
+                <p><strong>Analyzing material &amp; local rules...</strong> Checking contamination risks &amp; 3-second prep steps.</p>
+              </div>
+
+              <!-- 4 Clickable Sample Items -->
+              <div class="samples-section">
+                <div class="samples-header">
+                  <span>Try Sample Items (Instant Test)</span>
+                  <span class="text-muted">No camera needed</span>
+                </div>
+                <div class="samples-grid" id="sampleItemsGrid"></div>
+              </div>
+            </div>
+
+            <!-- Right: Result Card (Hidden until scanned) -->
+            <div class="card result-placeholder" id="resultPlaceholder">
+              <div class="placeholder-inner">
+                <div class="placeholder-icon">🤖♻️</div>
+                <h3>Ready to Classify</h3>
+                <p>Take a photo, upload an image, search an item, or click any sample item to see the AI bin verdict, 3-second prep checklist, and upcycling options.</p>
+                <div class="rule-preview-chips" id="activeRuleQuickChips"></div>
+              </div>
+            </div>
+
+            <div class="card result-card hidden" id="scanResultCard" aria-live="polite">
+              <!-- Verdict Banner -->
+              <div class="verdict-banner" id="verdictBanner">
+                <div class="verdict-left">
+                  <span class="verdict-emoji" id="verdictEmoji">♻️</span>
+                  <div>
+                    <div class="verdict-label-sm">BIN VERDICT</div>
+                    <div class="verdict-bin-name" id="verdictBinName">Recycle / Dry</div>
+                  </div>
+                </div>
+                <div class="confidence-badge" id="confidenceBadge">96% Confidence</div>
+              </div>
+
+              <!-- Detected Item Info -->
+              <div class="result-item-head">
+                <div>
+                  <h3 id="resultItemName" class="result-item-title">PET Plastic Water Bottle</h3>
+                  <div class="result-tags">
+                    <span class="tag-chip" id="resultConditionTag">Condition: Clean &amp; empty</span>
+                    <span class="tag-chip tag-physical" id="resultPhysicalTag">✓ Real Physical Object</span>
+                  </div>
+                </div>
+                <span class="dex-unlock-badge hidden" id="dexUnlockBadge">🌟 +1 Waste Dex Unlocked!</span>
+              </div>
+
+              <!-- Ambiguous Item Follow-up (<70% confidence) -->
+              <div class="ambiguous-box hidden" id="ambiguousBox">
+                <div class="ambiguous-title">⚠️ Ambiguous Item — Quick Clarifying Question</div>
+                <p id="ambiguousQuestion">Is the inside greasy or clean?</p>
+                <div class="ambiguous-actions" id="ambiguousOptions"></div>
+              </div>
+
+              <!-- 3-Second Prep Before Toss -->
+              <div class="prep-section">
+                <h4>⏱️ 3-Second Prep Before Toss</h4>
+                <ul class="prep-checklist" id="prepChecklist"></ul>
+              </div>
+
+              <!-- Why This Bin -->
+              <div class="why-box">
+                <strong>Why this bin?</strong>
+                <span id="whyReasonText"></span>
+              </div>
+
+              <!-- Contamination Warning -->
+              <div class="warning-box hidden" id="contaminationWarningBox">
+                <span>🚨</span>
+                <div>
+                  <strong>Common Mistake Warning:</strong>
+                  <span id="contaminationWarningText"></span>
+                </div>
+              </div>
+
+              <!-- Upcycle Studio CTA -->
+              <div class="upcycle-cta-box">
+                <div>
+                  <div class="upcycle-cta-title">Give this item a second life!</div>
+                  <div class="upcycle-cta-sub">See step-by-step DIY tutorials with voice guidance &amp; earn bonus points.</div>
+                </div>
+                <button class="btn-upcycle-cta" id="goUpcycleFromResultBtn">
+                  ✨ Don't throw it away, upcycle it!
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Impact Strip -->
+          <div class="impact-strip" id="sessionImpactStrip">
+            <div class="impact-item">
+              <span class="impact-num" id="impactScanned">0</span>
+              <span class="impact-lbl">Items Scanned</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num" id="impactContam">0</span>
+              <span class="impact-lbl">Contamination Prevented</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num" id="impactCo2">0.0 kg</span>
+              <span class="impact-lbl">Est. CO₂ Saved</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-num" id="impactDexProgress">0 / 50</span>
+              <span class="impact-lbl">Unique Waste Dex</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: TRICKY ITEMS CHALLENGE -->
+        <div class="scanner-tab-panel" id="scannerTab-tricky"></div>
+
+        <!-- TAB C: 50-CATEGORY WASTE DEX -->
+        <div class="scanner-tab-panel" id="scannerTab-wastedex"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. UPCYCLE STUDIO (BLUE THEME) ==================== -->
+    <section class="page-view" id="view-upcycle" aria-labelledby="upcycleHeading"></section>
+
+    <!-- ==================== 5. ECO SWAP & SORTSMART B2B (ORANGE THEME) ==================== -->
+    <section class="page-view" id="view-ecoswap" aria-labelledby="ecoswapHeading"></section>
+
+    <!-- ==================== 6. DROP-OFF DIRECTORY & CLEANUP CHECK-INS ==================== -->
+    <section class="page-view" id="view-dropoff" aria-labelledby="dropoffHeading"></section>
+
+    <!-- ==================== 7. BLOG, TIPS & MYTHBUSTERS ==================== -->
+    <section class="page-view" id="view-blog" aria-labelledby="blogHeading"></section>
+
+    <!-- ==================== 8. CONTACT US & MUNICIPAL COMPLAINT FORM ==================== -->
+    <section class="page-view" id="view-contact" aria-labelledby="contactHeading"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+    <button class="mb-nav-btn active" data-nav="home"><span>🏠</span><small>Home</small></button>
+    <button class="mb-nav-btn" data-nav="scanner"><span>📷</span><small>Scan</small></button>
+    <button class="mb-nav-btn" data-nav="upcycle"><span>🛠️</span><small>Upcycle</small></button>
+    <button class="mb-nav-btn" data-nav="ecoswap"><span>🏭</span><small>EcoSwap</small></button>
+    <button class="mb-nav-btn" data-nav="dropoff"><span>📍</span><small>Hubs</small></button>
+  </nav>
+
+  <!-- Floating AI Help Desk Button & Widget -->
+  <button class="ai-help-fab" id="aiHelpFab" aria-label="Open AI Help Desk">
+    <span>🤖</span>
+    <span class="fab-label">AI Help Desk</span>
+  </button>
+
+  <aside class="ai-help-widget hidden" id="aiHelpWidget" aria-label="REVIVE INDIA AI Help Desk">
+    <div class="help-widget-header">
+      <div>
+        <strong>REVIVE INDIA AI Help Desk</strong>
+        <div class="help-sub">Flexible guide for Scanner, Upcycle &amp; B2B</div>
+      </div>
+      <button class="icon-close-btn" id="closeAiHelpBtn" aria-label="Close AI Help Desk">✕</button>
+    </div>
+    <div class="help-messages" id="aiHelpMessages"></div>
+    <div class="help-quick-chips" id="aiHelpChips">
+      <button class="chip-btn" data-help-q="How do I unlock vouchers?">Unlock vouchers?</button>
+      <button class="chip-btn" data-help-q="How does Upcycle Studio work?">Upcycle guide</button>
+      <button class="chip-btn" data-help-q="How to sell bulk waste on Eco Swap B2B?">Sell on B2B</button>
+      <button class="chip-btn" data-help-q="Report illegal dumping or call municipality">Municipal complaint</button>
+    </div>
+    <form class="help-input-row" id="aiHelpForm">
+      <input type="text" id="aiHelpInput" class="input-control" placeholder="Ask anything about REVIVE INDIA..." />
+      <button type="submit" class="btn-primary-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+  <!-- Active Rules Drawer -->
+  <div class="drawer-backdrop hidden" id="activeRulesDrawer">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+      <div class="drawer-header">
+        <h3 id="rulesDrawerTitle">📋 Active Local Bin Rules</h3>
+        <button class="icon-close-btn" data-close-modal="activeRulesDrawer">✕</button>
+      </div>
+      <div class="drawer-body" id="activeRulesDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- OTP Login Modal -->
+  <div class="modal-backdrop hidden" id="otpLoginModal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="otpModalTitle">
+      <div class="drawer-header">
+        <h3 id="otpModalTitle">🔐 Phone OTP Verification</h3>
+        <button class="icon-close-btn" data-close-modal="otpLoginModal">✕</button>
+      </div>
+      <div class="modal-body" id="otpModalBody"></div>
+    </div>
+  </div>
+
+  <!-- My Vouchers Drawer -->
+  <div class="drawer-backdrop hidden" id="vouchersDrawer">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="vouchersDrawerTitle">
+      <div class="drawer-header">
+        <h3 id="vouchersDrawerTitle">🎟️ My Eco-Collection Vouchers</h3>
+        <button class="icon-close-btn" data-close-modal="vouchersDrawer">✕</button>
+      </div>
+      <div class="drawer-body" id="vouchersDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Call Nearby Municipality Modal -->
+  <div class="modal-backdrop hidden" id="callMunicipalityModal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="callMuniTitle">
+      <div class="drawer-header">
+        <h3 id="callMuniTitle">📞 Call Nearby Municipality / Helpline</h3>
+        <button class="icon-close-btn" data-close-modal="callMunicipalityModal">✕</button>
+      </div>
+      <div class="modal-body" id="callMunicipalityBody"></div>
+    </div>
+  </div>
+
+  <!-- AI Vision API Settings Modal -->
+  <div class="modal-backdrop hidden" id="aiSettingsModal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle">
+      <div class="drawer-header">
+        <h3 id="aiSettingsTitle">⚙️ Multimodal Vision AI Settings</h3>
+        <button class="icon-close-btn" data-close-modal="aiSettingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm">By default, SortSmart uses its built-in rule-aware Vision Analyzer for instant offline/demo testing. Optionally connect a live <strong>Google Gemini API Key</strong> to analyze any custom camera photo via multimodal AI.</p>
+        <label class="input-label-sm" for="geminiApiKeyInput">Gemini API Key (saved only in your browser)</label>
+        <input type="password" id="geminiApiKeyInput" class="input-control" placeholder="AIzaSy..." />
+        <div class="modal-actions-row">
+          <button class="btn-primary" id="saveAiKeyBtn">Save Key</button>
+          <button class="btn-outline" id="clearAiKeyBtn">Use Built-In Analyzer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B Deal / Cart / Compliance Drawer -->
+  <div class="drawer-backdrop hidden" id="b2bSideDrawer">
+    <div class="drawer-panel drawer-wide" role="dialog" aria-modal="true" aria-labelledby="b2bDrawerTitle">
+      <div class="drawer-header">
+        <h3 id="b2bDrawerTitle">Deal Details</h3>
+        <button class="icon-close-btn" data-close-modal="b2bSideDrawer">✕</button>
+      </div>
+      <div class="drawer-body" id="b2bSideDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modular Scripts (work both over file:// and http://) -->
+  <script defer src="js/svg-illustrations.js"></script>
+  <script defer src="js/data-core.js"></script>
+  <script defer src="js/ai-engine.js"></script>
+  <script defer src="js/scanner.js"></script>
+  <script defer src="js/upcycle.js"></script>
+  <script defer src="js/ecoswap.js"></script>
+  <script defer src="js/community.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
